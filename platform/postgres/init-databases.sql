@@ -1,0 +1,9 @@
+CREATE DATABASE catalog_db;
+CREATE DATABASE booking_db;
+CREATE DATABASE payment_db;
+CREATE DATABASE notification_db;
+
+GRANT ALL PRIVILEGES ON DATABASE catalog_db TO eventhub;
+GRANT ALL PRIVILEGES ON DATABASE booking_db TO eventhub;
+GRANT ALL PRIVILEGES ON DATABASE payment_db TO eventhub;
+GRANT ALL PRIVILEGES ON DATABASE notification_db TO eventhub;

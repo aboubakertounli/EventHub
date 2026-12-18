@@ -1,0 +1,11 @@
+stateDiagram-v2
+  [*] --> HELD: SeatsHeld
+  HELD --> PAYMENT_PENDING: pay
+  HELD --> EXPIRED: 10min
+  PAYMENT_PENDING --> FULFILLED: accepted
+  PAYMENT_PENDING --> FAILED: declined
+  PAYMENT_PENDING --> EXPIRED: 10min
+  PAYMENT_PENDING --> PAYMENT_PENDING: provider silent
+  FULFILLED --> REFUND_PENDING: cancel
+  REFUND_PENDING --> REFUNDED: refunded
+  EXPIRED --> REFUND_PENDING: late payment

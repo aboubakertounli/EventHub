@@ -1,0 +1,63 @@
+{
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "$id":  "https://eventhub.inpt.ma/schemas/RequestPayment.json",
+    "title":  "RequestPayment",
+    "description":  "Command asking payment-service to charge an order.",
+    "type":  "object",
+    "required":  [
+                     "messageType",
+                     "schemaVersion",
+                     "eventId",
+                     "occurredAt",
+                     "orderId",
+                     "customerId",
+                     "amountCents",
+                     "currency",
+                     "idempotencyKey"
+                 ],
+    "additionalProperties":  true,
+    "properties":  {
+                       "messageType":  {
+                                           "type":  "string",
+                                           "const":  "RequestPayment"
+                                       },
+                       "schemaVersion":  {
+                                             "type":  "integer",
+                                             "const":  1
+                                         },
+                       "eventId":  {
+                                       "type":  "string",
+                                       "format":  "uuid",
+                                       "description":  "Unique id of this message (idempotency key for consumers)."
+                                   },
+                       "occurredAt":  {
+                                          "type":  "string",
+                                          "format":  "date-time",
+                                          "description":  "ISO-8601 instant at which the fact occurred."
+                                      },
+                       "orderId":  {
+                                       "type":  "string",
+                                       "format":  "uuid",
+                                       "description":  "Order id."
+                                   },
+                       "customerId":  {
+                                          "type":  "string",
+                                          "minLength":  1,
+                                          "description":  "Customer subject id."
+                                      },
+                       "amountCents":  {
+                                           "type":  "integer",
+                                           "minimum":  0,
+                                           "description":  "Amount to charge in cents."
+                                       },
+                       "currency":  {
+                                        "type":  "string",
+                                        "const":  "MAD"
+                                    },
+                       "idempotencyKey":  {
+                                              "type":  "string",
+                                              "minLength":  1,
+                                              "description":  "Key making the charge idempotent."
+                                          }
+                   }
+}

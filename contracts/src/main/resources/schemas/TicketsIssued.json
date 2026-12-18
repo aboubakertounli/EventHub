@@ -1,0 +1,82 @@
+{
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "$id":  "https://eventhub.inpt.ma/schemas/TicketsIssued.json",
+    "title":  "TicketsIssued",
+    "description":  "Tickets (with QR codes) were generated for a paid order.",
+    "type":  "object",
+    "required":  [
+                     "messageType",
+                     "schemaVersion",
+                     "eventId",
+                     "occurredAt",
+                     "orderId",
+                     "catalogEventId",
+                     "customerId",
+                     "tickets"
+                 ],
+    "additionalProperties":  true,
+    "properties":  {
+                       "messageType":  {
+                                           "type":  "string",
+                                           "const":  "TicketsIssued"
+                                       },
+                       "schemaVersion":  {
+                                             "type":  "integer",
+                                             "const":  1
+                                         },
+                       "eventId":  {
+                                       "type":  "string",
+                                       "format":  "uuid",
+                                       "description":  "Unique id of this message (idempotency key for consumers)."
+                                   },
+                       "occurredAt":  {
+                                          "type":  "string",
+                                          "format":  "date-time",
+                                          "description":  "ISO-8601 instant at which the fact occurred."
+                                      },
+                       "orderId":  {
+                                       "type":  "string",
+                                       "format":  "uuid",
+                                       "description":  "Order id."
+                                   },
+                       "catalogEventId":  {
+                                              "type":  "string",
+                                              "format":  "uuid",
+                                              "description":  "Catalog event id."
+                                          },
+                       "customerId":  {
+                                          "type":  "string",
+                                          "minLength":  1,
+                                          "description":  "Customer subject id."
+                                      },
+                       "tickets":  {
+                                       "type":  "array",
+                                       "minItems":  1,
+                                       "items":  {
+                                                     "type":  "object",
+                                                     "required":  [
+                                                                      "ticketId",
+                                                                      "ticketTypeId",
+                                                                      "qrObjectKey"
+                                                                  ],
+                                                     "properties":  {
+                                                                        "ticketId":  {
+                                                                                         "type":  "string",
+                                                                                         "format":  "uuid",
+                                                                                         "description":  "Ticket id."
+                                                                                     },
+                                                                        "ticketTypeId":  {
+                                                                                             "type":  "string",
+                                                                                             "format":  "uuid",
+                                                                                             "description":  "Ticket type id."
+                                                                                         },
+                                                                        "qrObjectKey":  {
+                                                                                            "type":  "string",
+                                                                                            "minLength":  1,
+                                                                                            "description":  "Object key of the QR image in the tickets bucket."
+                                                                                        }
+                                                                    }
+                                                 }
+                                   }
+                   }
+}

@@ -1,0 +1,46 @@
+{
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "$id":  "https://eventhub.inpt.ma/schemas/PaymentUnavailable.json",
+    "title":  "PaymentUnavailable",
+    "description":  "Payment provider unavailable (timeout, circuit open); order may retry or fail.",
+    "type":  "object",
+    "required":  [
+                     "messageType",
+                     "schemaVersion",
+                     "eventId",
+                     "occurredAt",
+                     "orderId",
+                     "reason"
+                 ],
+    "additionalProperties":  true,
+    "properties":  {
+                       "messageType":  {
+                                           "type":  "string",
+                                           "const":  "PaymentUnavailable"
+                                       },
+                       "schemaVersion":  {
+                                             "type":  "integer",
+                                             "const":  1
+                                         },
+                       "eventId":  {
+                                       "type":  "string",
+                                       "format":  "uuid",
+                                       "description":  "Unique id of this message (idempotency key for consumers)."
+                                   },
+                       "occurredAt":  {
+                                          "type":  "string",
+                                          "format":  "date-time",
+                                          "description":  "ISO-8601 instant at which the fact occurred."
+                                      },
+                       "orderId":  {
+                                       "type":  "string",
+                                       "format":  "uuid",
+                                       "description":  "Order id."
+                                   },
+                       "reason":  {
+                                      "type":  "string",
+                                      "minLength":  1,
+                                      "description":  "Why the provider was unavailable."
+                                  }
+                   }
+}

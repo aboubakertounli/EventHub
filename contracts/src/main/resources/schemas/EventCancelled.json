@@ -1,0 +1,52 @@
+{
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "$id":  "https://eventhub.inpt.ma/schemas/EventCancelled.json",
+    "title":  "EventCancelled",
+    "description":  "Published by event-catalog when a previously published event is cancelled.",
+    "type":  "object",
+    "required":  [
+                     "messageType",
+                     "schemaVersion",
+                     "eventId",
+                     "occurredAt",
+                     "catalogEventId",
+                     "reason",
+                     "cancelledAt"
+                 ],
+    "additionalProperties":  true,
+    "properties":  {
+                       "messageType":  {
+                                           "type":  "string",
+                                           "const":  "EventCancelled"
+                                       },
+                       "schemaVersion":  {
+                                             "type":  "integer",
+                                             "const":  1
+                                         },
+                       "eventId":  {
+                                       "type":  "string",
+                                       "format":  "uuid",
+                                       "description":  "Unique id of this message (idempotency key for consumers)."
+                                   },
+                       "occurredAt":  {
+                                          "type":  "string",
+                                          "format":  "date-time",
+                                          "description":  "ISO-8601 instant at which the fact occurred."
+                                      },
+                       "catalogEventId":  {
+                                              "type":  "string",
+                                              "format":  "uuid",
+                                              "description":  "Catalog event aggregate id."
+                                          },
+                       "reason":  {
+                                      "type":  "string",
+                                      "minLength":  1,
+                                      "description":  "Cancellation reason."
+                                  },
+                       "cancelledAt":  {
+                                           "type":  "string",
+                                           "format":  "date-time",
+                                           "description":  "Cancellation instant."
+                                       }
+                   }
+}

@@ -1,0 +1,63 @@
+{
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "$id":  "https://eventhub.inpt.ma/schemas/RequestRefund.json",
+    "title":  "RequestRefund",
+    "description":  "Command asking payment-service to refund a completed payment.",
+    "type":  "object",
+    "required":  [
+                     "messageType",
+                     "schemaVersion",
+                     "eventId",
+                     "occurredAt",
+                     "orderId",
+                     "paymentId",
+                     "amountCents",
+                     "currency",
+                     "reason"
+                 ],
+    "additionalProperties":  true,
+    "properties":  {
+                       "messageType":  {
+                                           "type":  "string",
+                                           "const":  "RequestRefund"
+                                       },
+                       "schemaVersion":  {
+                                             "type":  "integer",
+                                             "const":  1
+                                         },
+                       "eventId":  {
+                                       "type":  "string",
+                                       "format":  "uuid",
+                                       "description":  "Unique id of this message (idempotency key for consumers)."
+                                   },
+                       "occurredAt":  {
+                                          "type":  "string",
+                                          "format":  "date-time",
+                                          "description":  "ISO-8601 instant at which the fact occurred."
+                                      },
+                       "orderId":  {
+                                       "type":  "string",
+                                       "format":  "uuid",
+                                       "description":  "Order id."
+                                   },
+                       "paymentId":  {
+                                         "type":  "string",
+                                         "format":  "uuid",
+                                         "description":  "Payment to refund."
+                                     },
+                       "amountCents":  {
+                                           "type":  "integer",
+                                           "minimum":  0,
+                                           "description":  "Amount to refund in cents."
+                                       },
+                       "currency":  {
+                                        "type":  "string",
+                                        "const":  "MAD"
+                                    },
+                       "reason":  {
+                                      "type":  "string",
+                                      "minLength":  1,
+                                      "description":  "Refund reason."
+                                  }
+                   }
+}

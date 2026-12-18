@@ -1,0 +1,67 @@
+asyncapi: 2.6.0
+info:
+  title: EventHub Integration Events
+  version: 1.0.0
+  description: Cross-service messages on the eventhub.integration topic exchange.
+defaultContentType: application/json
+channels:
+  event.published:
+    publish:
+      message:
+        name: EventPublished
+        payload:
+          $ref: ../../contracts/src/main/resources/schemas/EventPublished.json
+  event.cancelled:
+    publish:
+      message:
+        name: EventCancelled
+        payload:
+          $ref: ../../contracts/src/main/resources/schemas/EventCancelled.json
+  request.payment:
+    publish:
+      message:
+        name: RequestPayment
+        payload:
+          $ref: ../../contracts/src/main/resources/schemas/RequestPayment.json
+  payment.completed:
+    publish:
+      message:
+        name: PaymentCompleted
+        payload:
+          $ref: ../../contracts/src/main/resources/schemas/PaymentCompleted.json
+  payment.declined:
+    publish:
+      message:
+        name: PaymentDeclined
+        payload:
+          $ref: ../../contracts/src/main/resources/schemas/PaymentDeclined.json
+  payment.unavailable:
+    publish:
+      message:
+        name: PaymentUnavailable
+        payload:
+          $ref: ../../contracts/src/main/resources/schemas/PaymentUnavailable.json
+  request.refund:
+    publish:
+      message:
+        name: RequestRefund
+        payload:
+          $ref: ../../contracts/src/main/resources/schemas/RequestRefund.json
+  refund.completed:
+    publish:
+      message:
+        name: RefundCompleted
+        payload:
+          $ref: ../../contracts/src/main/resources/schemas/RefundCompleted.json
+  ticket.issued:
+    publish:
+      message:
+        name: TicketsIssued
+        payload:
+          $ref: ../../contracts/src/main/resources/schemas/TicketsIssued.json
+  reminder.due:
+    publish:
+      message:
+        name: ReminderDue
+        payload:
+          $ref: ../../contracts/src/main/resources/schemas/ReminderDue.json

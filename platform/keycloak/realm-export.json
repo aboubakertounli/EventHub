@@ -1,0 +1,100 @@
+{
+  "realm": "eventhub",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": false,
+  "accessTokenLifespan": 3600,
+  "roles": {
+    "realm": [
+      { "name": "attendee", "description": "Event attendee: can reserve and buy tickets" },
+      { "name": "organizer", "description": "Event organizer: manages own events and check-in" },
+      { "name": "admin", "description": "Platform administrator" }
+    ]
+  },
+  "defaultRole": {
+    "name": "default-roles-eventhub",
+    "description": "Default realm roles",
+    "composite": true,
+    "clientRole": false
+  },
+  "clients": [
+    {
+      "clientId": "eventhub-gateway",
+      "name": "EventHub Gateway Client",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": true,
+      "redirectUris": ["*"],
+      "webOrigins": ["*"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "eventhub-direct",
+      "name": "EventHub Direct Access (password grant for testing)",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": true,
+      "redirectUris": ["*"],
+      "webOrigins": ["*"]
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Admin",
+      "lastName": "EventHub",
+      "email": "admin@eventhub.local",
+      "credentials": [{ "type": "password", "value": "admin123", "temporary": false }],
+      "realmRoles": ["admin"]
+    },
+    {
+      "username": "organizer1",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Organizer",
+      "lastName": "One",
+      "email": "organizer1@eventhub.local",
+      "credentials": [{ "type": "password", "value": "org123", "temporary": false }],
+      "realmRoles": ["organizer"]
+    },
+    {
+      "username": "attendee1",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Attendee",
+      "lastName": "One",
+      "email": "attendee1@eventhub.local",
+      "credentials": [{ "type": "password", "value": "att123", "temporary": false }],
+      "realmRoles": ["attendee"]
+    },
+    {
+      "username": "attendee2",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Attendee",
+      "lastName": "Two",
+      "email": "attendee2@eventhub.local",
+      "credentials": [{ "type": "password", "value": "att123", "temporary": false }],
+      "realmRoles": ["attendee"]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "$id":  "https://eventhub.inpt.ma/schemas/PaymentCompleted.json",
+    "title":  "PaymentCompleted",
+    "description":  "Payment succeeded.",
+    "type":  "object",
+    "required":  [
+                     "messageType",
+                     "schemaVersion",
+                     "eventId",
+                     "occurredAt",
+                     "orderId",
+                     "paymentId",
+                     "amountCents",
+                     "currency"
+                 ],
+    "additionalProperties":  true,
+    "properties":  {
+                       "messageType":  {
+                                           "type":  "string",
+                                           "const":  "PaymentCompleted"
+                                       },
+                       "schemaVersion":  {
+                                             "type":  "integer",
+                                             "const":  1
+                                         },
+                       "eventId":  {
+                                       "type":  "string",
+                                       "format":  "uuid",
+                                       "description":  "Unique id of this message (idempotency key for consumers)."
+                                   },
+                       "occurredAt":  {
+                                          "type":  "string",
+                                          "format":  "date-time",
+                                          "description":  "ISO-8601 instant at which the fact occurred."
+                                      },
+                       "orderId":  {
+                                       "type":  "string",
+                                       "format":  "uuid",
+                                       "description":  "Order id."
+                                   },
+                       "paymentId":  {
+                                         "type":  "string",
+                                         "format":  "uuid",
+                                         "description":  "Payment id."
+                                     },
+                       "amountCents":  {
+                                           "type":  "integer",
+                                           "minimum":  0,
+                                           "description":  "Charged amount in cents."
+                                       },
+                       "currency":  {
+                                        "type":  "string",
+                                        "const":  "MAD"
+                                    }
+                   }
+}

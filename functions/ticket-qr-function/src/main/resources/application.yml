@@ -1,0 +1,57 @@
+server:
+  port: ${SERVER_PORT:8086}
+
+spring:
+  application:
+    name: ticket-qr-function
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:eventhub}
+    password: ${SPRING_RABBITMQ_PASSWORD:eventhub}
+    listener:
+      simple:
+        prefetch: 10
+        concurrency: 2
+        max-concurrency: 8
+        default-requeue-rejected: false
+
+eventhub:
+  messaging:
+    exchange: eventhub.integration
+    dead-letter-exchange: eventhub.integration.dlx
+    queue: ticket-qr-function.tickets-issued
+    # Object storage outages are retried for ~1.5 minutes before the message is dead-lettered.
+    listener-max-attempts: 8
+    listener-initial-backoff-ms: 500
+    listener-backoff-multiplier: 2.0
+    listener-max-backoff-ms: 20000
+  qr:
+    size-px: 300
+    margin-modules: 2
+
+minio:
+  endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+  access-key: ${MINIO_ACCESS_KEY:minioadmin}
+  secret-key: ${MINIO_SECRET_KEY:minioadmin}
+  bucket: ${MINIO_BUCKET:tickets}
+  region: us-east-1
+  # Create the bucket at startup when it does not exist (docker-compose also creates it with minio-init).
+  create-bucket: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+logging:
+  level:
+    ma.inpt.eventhub.qr: INFO

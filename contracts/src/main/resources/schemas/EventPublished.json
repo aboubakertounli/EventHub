@@ -1,0 +1,117 @@
+{
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "$id":  "https://eventhub.inpt.ma/schemas/EventPublished.json",
+    "title":  "EventPublished",
+    "description":  "Published by event-catalog when an event becomes PUBLISHED for the first time. catalogEventId is the catalog aggregate id; eventId is the message id.",
+    "type":  "object",
+    "required":  [
+                     "messageType",
+                     "schemaVersion",
+                     "eventId",
+                     "occurredAt",
+                     "catalogEventId",
+                     "organizerId",
+                     "title",
+                     "venue",
+                     "city",
+                     "category",
+                     "startsAt",
+                     "ticketTypes"
+                 ],
+    "additionalProperties":  true,
+    "properties":  {
+                       "messageType":  {
+                                           "type":  "string",
+                                           "const":  "EventPublished"
+                                       },
+                       "schemaVersion":  {
+                                             "type":  "integer",
+                                             "const":  1
+                                         },
+                       "eventId":  {
+                                       "type":  "string",
+                                       "format":  "uuid",
+                                       "description":  "Unique id of this message (idempotency key for consumers)."
+                                   },
+                       "occurredAt":  {
+                                          "type":  "string",
+                                          "format":  "date-time",
+                                          "description":  "ISO-8601 instant at which the fact occurred."
+                                      },
+                       "catalogEventId":  {
+                                              "type":  "string",
+                                              "format":  "uuid",
+                                              "description":  "Catalog event aggregate id."
+                                          },
+                       "organizerId":  {
+                                           "type":  "string",
+                                           "minLength":  1,
+                                           "description":  "Organizer subject id."
+                                       },
+                       "title":  {
+                                     "type":  "string",
+                                     "minLength":  1,
+                                     "description":  "Event title."
+                                 },
+                       "venue":  {
+                                     "type":  "string",
+                                     "minLength":  1,
+                                     "description":  "Venue name."
+                                 },
+                       "city":  {
+                                    "type":  "string",
+                                    "minLength":  1,
+                                    "description":  "City."
+                                },
+                       "category":  {
+                                        "type":  "string",
+                                        "minLength":  1,
+                                        "description":  "Category."
+                                    },
+                       "startsAt":  {
+                                        "type":  "string",
+                                        "format":  "date-time",
+                                        "description":  "Event start instant."
+                                    },
+                       "ticketTypes":  {
+                                           "type":  "array",
+                                           "minItems":  1,
+                                           "items":  {
+                                                         "type":  "object",
+                                                         "required":  [
+                                                                          "ticketTypeId",
+                                                                          "name",
+                                                                          "priceCents",
+                                                                          "currency",
+                                                                          "capacity"
+                                                                      ],
+                                                         "properties":  {
+                                                                            "ticketTypeId":  {
+                                                                                                 "type":  "string",
+                                                                                                 "format":  "uuid",
+                                                                                                 "description":  "Ticket type id."
+                                                                                             },
+                                                                            "name":  {
+                                                                                         "type":  "string",
+                                                                                         "minLength":  1,
+                                                                                         "description":  "Ticket type name."
+                                                                                     },
+                                                                            "priceCents":  {
+                                                                                               "type":  "integer",
+                                                                                               "minimum":  0,
+                                                                                               "description":  "Unit price in cents."
+                                                                                           },
+                                                                            "currency":  {
+                                                                                             "type":  "string",
+                                                                                             "const":  "MAD"
+                                                                                         },
+                                                                            "capacity":  {
+                                                                                             "type":  "integer",
+                                                                                             "minimum":  1,
+                                                                                             "description":  "Total sellable capacity."
+                                                                                         }
+                                                                        }
+                                                     }
+                                       }
+                   }
+}

@@ -1,0 +1,63 @@
+{
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "$id":  "https://eventhub.inpt.ma/schemas/RefundCompleted.json",
+    "title":  "RefundCompleted",
+    "description":  "Refund succeeded.",
+    "type":  "object",
+    "required":  [
+                     "messageType",
+                     "schemaVersion",
+                     "eventId",
+                     "occurredAt",
+                     "orderId",
+                     "paymentId",
+                     "refundId",
+                     "amountCents",
+                     "currency"
+                 ],
+    "additionalProperties":  true,
+    "properties":  {
+                       "messageType":  {
+                                           "type":  "string",
+                                           "const":  "RefundCompleted"
+                                       },
+                       "schemaVersion":  {
+                                             "type":  "integer",
+                                             "const":  1
+                                         },
+                       "eventId":  {
+                                       "type":  "string",
+                                       "format":  "uuid",
+                                       "description":  "Unique id of this message (idempotency key for consumers)."
+                                   },
+                       "occurredAt":  {
+                                          "type":  "string",
+                                          "format":  "date-time",
+                                          "description":  "ISO-8601 instant at which the fact occurred."
+                                      },
+                       "orderId":  {
+                                       "type":  "string",
+                                       "format":  "uuid",
+                                       "description":  "Order id."
+                                   },
+                       "paymentId":  {
+                                         "type":  "string",
+                                         "format":  "uuid",
+                                         "description":  "Refunded payment id."
+                                     },
+                       "refundId":  {
+                                        "type":  "string",
+                                        "format":  "uuid",
+                                        "description":  "Refund id."
+                                    },
+                       "amountCents":  {
+                                           "type":  "integer",
+                                           "minimum":  0,
+                                           "description":  "Refunded amount in cents."
+                                       },
+                       "currency":  {
+                                        "type":  "string",
+                                        "const":  "MAD"
+                                    }
+                   }
+}

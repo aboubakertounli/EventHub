@@ -1,0 +1,56 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: gateway
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Issuer claim expected in tokens (what host clients see after Keycloak on :8081)
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8081/realms/eventhub}
+          # Internal JWKS endpoint (avoids OIDC discovery / hostname mismatch inside Docker)
+          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://keycloak:8080/realms/eventhub/protocol/openid-connect/certs}
+  cloud:
+    gateway:
+      routes:
+        - id: catalog-events
+          uri: ${CATALOG_URI:http://event-catalog-service:8082}
+          predicates:
+            - Path=/api/events,/api/events/**
+        - id: catalog-admin-events
+          uri: ${CATALOG_URI:http://event-catalog-service:8082}
+          predicates:
+            - Path=/api/admin/events,/api/admin/events/**
+        - id: booking-reservations
+          uri: ${BOOKING_URI:http://booking-order-service:8083}
+          predicates:
+            - Path=/api/reservations,/api/reservations/**
+        - id: booking-tickets
+          uri: ${BOOKING_URI:http://booking-order-service:8083}
+          predicates:
+            - Path=/api/tickets/**
+        - id: booking-checkin
+          uri: ${BOOKING_URI:http://booking-order-service:8083}
+          predicates:
+            - Path=/api/checkin
+        - id: booking-organizer
+          uri: ${BOOKING_URI:http://booking-order-service:8083}
+          predicates:
+            - Path=/api/organizer/**
+        # NOTE: /api/auth/** is intentionally NOT proxied. Clients talk to Keycloak
+        # (realm "eventhub") directly to obtain tokens.
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: gateway
