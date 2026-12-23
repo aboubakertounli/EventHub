@@ -1,23 +1,42 @@
 flowchart TB
+  Client[Client]
+  Identity[Fournisseur d'identité]
+  Gateway[Passerelle API]
+  Catalog[Service catalogue]
+  Booking[Service réservation]
+  Payment[Service paiement]
+  Notification[Service notification]
+  Broker[Courtier de messages]
+  TicketFn[Fonction image du billet]
+  Objects[Stockage d'objets]
+  PayProvider[Fournisseur de paiement]
+  MsgProvider[Fournisseur de messages]
+  Traces[Traces]
+  Metrics[Métriques]
+  CatDB[(Base catalogue)]
+  BookDB[(Base réservation)]
+  PayDB[(Base paiement)]
+  NotifDB[(Base notification)]
+
+  Client --> Identity
   Client --> Gateway
   Gateway --> Catalog
   Gateway --> Booking
-  Gateway --> Keycloak
-  Catalog --> CatDB[(PostgreSQL_catalog)]
-  Booking --> BookDB[(PostgreSQL_booking)]
-  Payment --> PayDB[(PostgreSQL_payment)]
-  Notification --> NotifDB[(PostgreSQL_notification)]
-  Catalog --> RabbitMQ
-  Booking --> RabbitMQ
-  Payment --> RabbitMQ
-  Notification --> RabbitMQ
-  RabbitMQ --> TicketQr[ticket_qr_function]
-  TicketQr --> MinIO
-  Booking --> MinIO
-  Payment --> PaySim[payment_simulator]
-  Notification --> NotifSim[notification_simulator]
-  Gateway -.-> Jaeger
-  Booking -.-> Jaeger
-  Payment -.-> Jaeger
-  TicketQr -.-> Jaeger
-  Booking -.-> Prometheus
+  Catalog --> CatDB
+  Booking --> BookDB
+  Payment --> PayDB
+  Notification --> NotifDB
+  Catalog --> Broker
+  Booking --> Broker
+  Broker --> Payment
+  Broker --> Notification
+  Broker --> TicketFn
+  Payment --> PayProvider
+  Notification --> MsgProvider
+  TicketFn --> Objects
+  Booking --> Objects
+  Gateway -.-> Traces
+  Booking -.-> Traces
+  Payment -.-> Traces
+  TicketFn -.-> Traces
+  Booking -.-> Metrics

@@ -1,0 +1,17 @@
+{
+  "theme": "neutral",
+  "themeVariables": {
+    "fontSize": "18px",
+    "fontFamily": "Arial"
+  },
+  "flowchart": {
+    "nodeSpacing": 28,
+    "rankSpacing": 36,
+    "padding": 8
+  },
+  "sequence": {
+    "actorFontSize": 16,
+    "noteFontSize": 14,
+    "messageFontSize": 14
+  }
+}

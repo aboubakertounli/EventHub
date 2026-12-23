@@ -41,14 +41,18 @@ curl -s -X POST "http://localhost:8081/realms/eventhub/protocol/openid-connect/t
 
 ## Architecture
 
-- `event-catalog-service` — annonces (état courant)
-- `booking-order-service` — réservations, Event Sourcing, saga, CQRS, check-in
-- `payment-service` — encaissement + Resilience4j (pas d’API publique)
-- `notification-service` — e-mails/SMS simulés
-- `ticket-qr-function` — FaaS locale (QR → MinIO)
-- `gateway` — API interne
-- `web` — interface React publiée sur le port 8080, reverse-proxy vers la gateway
-- BaaS locaux : Keycloak, MinIO, simulateur de notification
+Les diagrammes de [`docs/diagrams/`](docs/diagrams/) nomment des rôles. Un autre outil peut tenir le même rôle.
+
+- Service catalogue — annonces, état courant, base dédiée
+- Service réservation — places, commandes, billets, journal d’événements, saga, tableau de bord
+- Service paiement — appel au fournisseur de paiement, sans API publique
+- Service notification — envoi des messages, sans API publique
+- Fonction image du billet — calcul court déclenché par un message, écriture dans le stockage d’objets
+- Passerelle — routage et contrôle du jeton
+- Interface web — point d’entrée public
+- Services externes — fournisseur d’identité, stockage d’objets, fournisseur de paiement, fournisseur de messages, courtier, traces, métriques
+
+Cette instance exécutable relie ces rôles à PostgreSQL, RabbitMQ, Keycloak, MinIO, Jaeger et Prometheus. Le détail du lancement reste ci-dessus.
 
 ## Tests
 

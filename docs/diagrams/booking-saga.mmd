@@ -1,24 +1,24 @@
 sequenceDiagram
-  participant U as Attendee
-  participant G as Gateway
-  participant B as Booking
-  participant O as Outbox
-  participant R as RabbitMQ
-  participant P as Payment
-  participant S as PaySimulator
-  participant Q as QrFunction
-  U->>G: POST /api/reservations
-  G->>B: hold seats
-  B-->>U: HELD
-  U->>G: POST /pay
-  G->>B: request payment
-  B->>O: RequestPayment
-  O->>R: publish
-  R->>P: RequestPayment
-  P->>S: charge
-  S-->>P: COMPLETED
-  P->>R: PaymentCompleted
-  R->>B: PaymentCompleted
-  B->>O: TicketsIssued
-  O->>R: TicketsIssued
-  R->>Q: generate QR
+  participant U as Participant
+  participant G as Passerelle
+  participant B as Réservation
+  participant O as Boîte d'envoi
+  participant R as Courtier
+  participant P as Paiement
+  participant S as Fournisseur de paiement
+  participant Q as Fonction billet
+  U->>G: réserver
+  G->>B: tenir les places
+  B-->>U: places tenues
+  U->>G: payer
+  G->>B: demander le paiement
+  B->>O: demande de paiement
+  O->>R: publier
+  R->>P: demande de paiement
+  P->>S: encaisser
+  S-->>P: accepté
+  P->>R: paiement accepté
+  R->>B: paiement accepté
+  B->>O: billets émis
+  O->>R: billets émis
+  R->>Q: dessiner l'image

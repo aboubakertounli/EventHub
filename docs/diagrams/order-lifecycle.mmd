@@ -1,11 +1,17 @@
 stateDiagram-v2
-  [*] --> HELD: SeatsHeld
-  HELD --> PAYMENT_PENDING: pay
-  HELD --> EXPIRED: 10min
-  PAYMENT_PENDING --> FULFILLED: accepted
-  PAYMENT_PENDING --> FAILED: declined
-  PAYMENT_PENDING --> EXPIRED: 10min
-  PAYMENT_PENDING --> PAYMENT_PENDING: provider silent
-  FULFILLED --> REFUND_PENDING: cancel
-  REFUND_PENDING --> REFUNDED: refunded
-  EXPIRED --> REFUND_PENDING: late payment
+  [*] --> Retenue: places tenues
+  Retenue --> Paiement: payer
+  Retenue --> Expiree: délai dépassé
+  state "Paiement en cours" as Paiement
+  state "Confirmée" as Confirmee
+  state "Refusée" as Refusee
+  state "Expirée" as Expiree
+  state "Remboursement en cours" as Remboursement
+  state "Remboursée" as Remboursee
+  Paiement --> Confirmee: paiement accepté
+  Paiement --> Refusee: paiement refusé
+  Paiement --> Expiree: délai dépassé
+  Paiement --> Paiement: fournisseur muet
+  Confirmee --> Remboursement: annuler
+  Remboursement --> Remboursee: remboursé
+  Expiree --> Remboursement: paiement tardif
